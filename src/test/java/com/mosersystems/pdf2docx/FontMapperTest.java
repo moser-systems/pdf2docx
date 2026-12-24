@@ -1,7 +1,9 @@
 package com.mosersystems.pdf2docx;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
+import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.CsvSource;
 
@@ -30,5 +32,10 @@ class FontMapperTest {
             "Titillium,Titillium,false,false"})
     void mapsPostScriptNames(String name, String family, boolean bold, boolean italic) {
         assertEquals(new FontMapper(family, bold, italic), FontMapper.map(name, null));
+    }
+
+    @Test
+    void survivesAbsurdlyLongNames() {
+        assertTrue(FontMapper.map("Arial" + "BoldItalic".repeat(10_000), null).bold());
     }
 }

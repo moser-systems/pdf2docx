@@ -30,6 +30,7 @@ import org.apache.pdfbox.contentstream.operator.color.SetNonStrokingColorSpace;
 import org.apache.pdfbox.contentstream.operator.color.SetNonStrokingDeviceCMYKColor;
 import org.apache.pdfbox.contentstream.operator.color.SetNonStrokingDeviceGrayColor;
 import org.apache.pdfbox.contentstream.operator.color.SetNonStrokingDeviceRGBColor;
+import org.apache.pdfbox.cos.COSBase;
 import org.apache.pdfbox.cos.COSName;
 import org.apache.pdfbox.pdmodel.PDDocument;
 import org.apache.pdfbox.pdmodel.PDPage;
@@ -57,6 +58,8 @@ final class PageExtractor {
     private static final float ARTWORK_DPI = 300;
     /** Upper bound for the longer side of a rendered page, so that poster sizes do not exhaust the heap. */
     private static final float MAX_ARTWORK_PIXELS = 5000;
+    /** Larger images are scaled down while decoding; an A4 scan with 600 dpi still fits. */
+    private static final double MAX_IMAGE_PIXELS = 40_000_000;
     private static final float MAX_RULE_THICKNESS = 3;
     private static final float MIN_RULE_LENGTH = 8;
     /** Shapes closer than this belong to the same drawing. */
@@ -65,6 +68,8 @@ final class PageExtractor {
     private final PDDocument document;
     private final PDFRenderer renderer;
     private final Map<PDFont, FontMapper> fonts = new IdentityHashMap<>();
+    /** Encoded images of the document, because the same one is often drawn on every page. */
+    private final Map<COSBase, byte[]> images = new IdentityHashMap<>();
     private int renderedPage = -1;
     private BufferedImage rendered;
 
@@ -76,6 +81,7 @@ final class PageExtractor {
                 return new ArtworkDrawer(parameters);
             }
         };
+        renderer.setSubsamplingAllowed(true);
     }
 
     PageContent extract(int index) throws IOException {
@@ -91,7 +97,7 @@ final class PageExtractor {
         text.writeText(document, Writer.nullWriter());
 
         PageContent.Artwork artwork = region -> render(index, region, width, height);
-        GraphicsReader graphics = new GraphicsReader(page, width, height);
+        GraphicsReader graphics = new GraphicsReader(page, width, height, images);
         graphics.processPage(page);
         List<Picture> pictures = new ArrayList<>();
         List<Box> drawings = cluster(graphics.drawings, ARTWORK_GAP);
@@ -230,13 +236,15 @@ final class PageExtractor {
         /** Areas that can only be kept as an image: curves, gradients, rotated text and the like. */
         private final List<Box> drawings = new ArrayList<>();
 
+        private final Map<COSBase, byte[]> images;
         private final Box pageBox;
         private final AffineTransform toPage;
         private final GeneralPath path = new GeneralPath();
         private int clipRule = -1;
 
-        GraphicsReader(PDPage page, float width, float height) {
+        GraphicsReader(PDPage page, float width, float height, Map<COSBase, byte[]> images) {
             super(page);
+            this.images = images;
             pageBox = new Box(0, 0, width, height);
             PDRectangle crop = page.getCropBox();
             toPage = switch (page.getRotation()) {
@@ -470,7 +478,12 @@ final class PageExtractor {
             boolean upright = at.getScaleX() > 0 && at.getScaleY() < 0
                     && Math.abs(at.getShearX()) + Math.abs(at.getShearY()) < 0.01 * box.width();
             if (upright && !image.isStencil() && clipBox().grow(1).contains(box)) {
-                pictures.add(new Picture(box, encode(image)));
+                byte[] data = images.get(image.getCOSObject());
+                if (data == null) {
+                    data = encode(image);
+                    images.put(image.getCOSObject(), data);
+                }
+                pictures.add(new Picture(box, data));
             } else {
                 addDrawing(box);
             }
@@ -483,7 +496,15 @@ final class PageExtractor {
                     return in.readAllBytes(); // the original JPEG, neither bigger nor recompressed
                 }
             }
-            return png(image.getImage());
+            double pixels = pixels(image);
+            if (image instanceof PDImageXObject x) {
+                pixels = Math.max(pixels, Math.max(pixels(x.getSoftMask()), pixels(x.getMask()))); // the result gets the size of the larger one
+            }
+            return png(image.getImage(null, Math.max(1, (int) Math.ceil(Math.sqrt(pixels / MAX_IMAGE_PIXELS)))));
+        }
+
+        private static double pixels(PDImage image) {
+            return image == null ? 0 : (double) image.getWidth() * image.getHeight();
         }
     }
 }

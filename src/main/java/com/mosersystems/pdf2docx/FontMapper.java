@@ -13,6 +13,8 @@ import org.apache.pdfbox.pdmodel.font.PDTrueTypeFont;
 /** Derives the font family and style a word processor understands from a PDF font. */
 record FontMapper(String family, boolean bold, boolean italic) {
 
+    /** Longest PostScript name the specification allows; longer ones would overflow the stack in the patterns below. */
+    private static final int MAX_NAME_LENGTH = 127;
     private static final Pattern SUBSET = Pattern.compile("^[A-Z]{6}\\+");
     private static final Pattern BOLD = Pattern.compile("(?<!semi-?|demi-?|semi |demi )bold|(?<![a-z])bd(?![a-z])");
     private static final Pattern ITALIC = Pattern.compile("ital|oblique|(?<![a-z])it(?![a-z])");
@@ -53,6 +55,7 @@ record FontMapper(String family, boolean bold, boolean italic) {
     /** {@code family} is the family recorded in the PDF, or null to derive it from the PostScript name. */
     static FontMapper map(String postScriptName, String family) {
         String name = SUBSET.matcher(postScriptName).replaceFirst("");
+        name = name.substring(0, Math.min(name.length(), MAX_NAME_LENGTH));
         String style = name.replaceAll("(?<=[a-z])(?=[A-Z])", "-").toLowerCase(Locale.ROOT);
         if (family == null || family.isBlank()) {
             String base = STYLE_SUFFIX.matcher(name).replaceFirst("");

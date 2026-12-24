@@ -15,6 +15,7 @@ import javax.imageio.ImageIO;
 import com.mosersystems.pdf2docx.PageContent.Box;
 import com.mosersystems.pdf2docx.PageContent.Glyph;
 import org.apache.pdfbox.pdmodel.common.PDRectangle;
+import org.apache.pdfbox.pdmodel.graphics.color.PDDeviceGray;
 import org.apache.pdfbox.pdmodel.graphics.image.PDImageXObject;
 import org.apache.pdfbox.pdmodel.graphics.state.RenderingMode;
 import org.apache.pdfbox.util.Matrix;
@@ -128,6 +129,21 @@ class PageExtractorTest {
             assertArrayEquals(jpeg.toByteArray(), page.pictures().getFirst().data());
             assertTrue(page.pictures().getFirst().jpeg());
             assertEquals(20, ImageIO.read(new ByteArrayInputStream(page.pictures().getLast().data())).getWidth());
+        }
+    }
+
+    @Test
+    void shrinksHugeImagesAndEncodesRepeatedOnesOnce() throws IOException {
+        try (TestPdf pdf = new TestPdf()) {
+            PDImageXObject image = new PDImageXObject(pdf.document, new ByteArrayInputStream(new byte[1000 * 8000]), null,
+                    8000, 8000, 1, PDDeviceGray.INSTANCE);
+            pdf.out.drawImage(image, 100, 600, 40, 40);
+            pdf.out.drawImage(image, 200, 600, 40, 40);
+            PageContent page = pdf.extract();
+
+            assertEquals(2, page.pictures().size());
+            assertTrue(page.pictures().getFirst().data() == page.pictures().getLast().data(), "encoded twice");
+            assertEquals(4000, ImageIO.read(new ByteArrayInputStream(page.pictures().getFirst().data())).getWidth());
         }
     }
 
