@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<office:document xmlns:office="urn:oasis:names:tc:opendocument:xmlns:office:1.0" xmlns:style="urn:oasis:names:tc:opendocument:xmlns:style:1.0" xmlns:text="urn:oasis:names:tc:opendocument:xmlns:text:1.0" xmlns:table="urn:oasis:names:tc:opendocument:xmlns:table:1.0" xmlns:draw="urn:oasis:names:tc:opendocument:xmlns:drawing:1.0" xmlns:fo="urn:oasis:names:tc:opendocument:xmlns:xsl-fo-compatible:1.0" xmlns:svg="urn:oasis:names:tc:opendocument:xmlns:svg-compatible:1.0" xmlns:xlink="http://www.w3.org/1999/xlink" office:version="1.3" office:mimetype="application/vnd.oasis.opendocument.text">
+<office:font-face-decls><style:font-face style:name="Liberation Sans" svg:font-family="'Liberation Sans'"/></office:font-face-decls>
+<office:styles>
+<style:default-style style:family="paragraph"><style:paragraph-properties fo:line-height="115%"/><style:text-properties style:font-name="Liberation Sans" fo:font-size="10pt" fo:language="de" fo:country="CH"/></style:default-style>
+<style:style style:name="Standard" style:family="paragraph"/>
+<style:style style:name="Text" style:family="paragraph" style:parent-style-name="Standard"><style:paragraph-properties fo:margin-bottom="0.25cm"></style:paragraph-properties><style:text-properties /></style:style>
+<style:style style:name="Just" style:family="paragraph" style:parent-style-name="Standard"><style:paragraph-properties fo:margin-bottom="0.25cm" fo:text-align="justify"></style:paragraph-properties><style:text-properties /></style:style>
+<style:style style:name="Right" style:family="paragraph" style:parent-style-name="Standard"><style:paragraph-properties fo:text-align="end"></style:paragraph-properties><style:text-properties /></style:style>
+<style:style style:name="H1" style:family="paragraph" style:parent-style-name="Standard"><style:paragraph-properties fo:margin-top="0.4cm" fo:margin-bottom="0.3cm"></style:paragraph-properties><style:text-properties fo:font-size="16pt" fo:font-weight="bold" fo:color="#1f3a5f"/></style:style>
+<style:style style:name="H2" style:family="paragraph" style:parent-style-name="Standard"><style:paragraph-properties fo:margin-top="0.35cm" fo:margin-bottom="0.15cm"></style:paragraph-properties><style:text-properties fo:font-size="12pt" fo:font-weight="bold"/></style:style>
+<style:style style:name="Small" style:family="paragraph" style:parent-style-name="Standard"><style:paragraph-properties ></style:paragraph-properties><style:text-properties fo:font-size="8pt" fo:color="#666666"/></style:style>
+<style:style style:name="Center" style:family="paragraph" style:parent-style-name="Standard"><style:paragraph-properties fo:text-align="center"></style:paragraph-properties><style:text-properties fo:font-size="8pt" fo:color="#666666"/></style:style>
+<style:style style:name="KV" style:family="paragraph" style:parent-style-name="Standard"><style:paragraph-properties ><style:tab-stops><style:tab-stop style:position="4.5cm"/></style:tab-stops></style:paragraph-properties><style:text-properties /></style:style>
+<style:style style:name="TD" style:family="paragraph" style:parent-style-name="Standard"><style:paragraph-properties ></style:paragraph-properties><style:text-properties /></style:style>
+<style:style style:name="TDR" style:family="paragraph" style:parent-style-name="Standard"><style:paragraph-properties fo:text-align="end"></style:paragraph-properties><style:text-properties /></style:style>
+<style:style style:name="TH" style:family="paragraph" style:parent-style-name="Standard"><style:paragraph-properties ></style:paragraph-properties><style:text-properties fo:font-weight="bold"/></style:style>
+<style:style style:name="THR" style:family="paragraph" style:parent-style-name="Standard"><style:paragraph-properties fo:text-align="end"></style:paragraph-properties><style:text-properties fo:font-weight="bold"/></style:style>
+
+</office:styles>
+<office:automatic-styles>
+<style:page-layout style:name="pm"><style:page-layout-properties fo:page-width="21cm" fo:page-height="29.7cm" fo:margin="2.2cm"/></style:page-layout>
+<style:style style:name="gr" style:family="graphic"><style:graphic-properties draw:stroke="none" draw:fill="solid" draw:fill-color="#c0392b" style:wrap="run-through" style:run-through="foreground" style:vertical-pos="from-top" style:vertical-rel="page" style:horizontal-pos="from-left" style:horizontal-rel="page"/></style:style>
+<style:style style:name="gb" style:family="graphic" style:parent-style-name="gr"><style:graphic-properties draw:stroke="none" draw:fill="solid" draw:fill-color="#1f3a5f" style:wrap="run-through" style:run-through="foreground" style:vertical-pos="from-top" style:vertical-rel="page" style:horizontal-pos="from-left" style:horizontal-rel="page"/></style:style>
+<style:style style:name="B" style:family="text"><style:text-properties fo:font-weight="bold"/></style:style>
+<style:style style:name="I" style:family="text"><style:text-properties fo:font-style="italic"/></style:style>
+<style:style style:name="Tab" style:family="table"><style:table-properties style:width="16.6cm" table:align="left"/></style:style><style:style style:name="C0" style:family="table-column"><style:table-column-properties style:column-width="1.2cm"/></style:style><style:style style:name="C1" style:family="table-column"><style:table-column-properties style:column-width="8.0cm"/></style:style><style:style style:name="C2" style:family="table-column"><style:table-column-properties style:column-width="2.0cm"/></style:style><style:style style:name="C3" style:family="table-column"><style:table-column-properties style:column-width="2.6cm"/></style:style><style:style style:name="C4" style:family="table-column"><style:table-column-properties style:column-width="2.8cm"/></style:style><style:style style:name="Cell" style:family="table-cell"><style:table-cell-properties fo:border="0.5pt solid #000000" fo:padding="0.1cm"/></style:style><style:style style:name="Head" style:family="table-cell"><style:table-cell-properties fo:border="0.5pt solid #000000" fo:padding="0.1cm" fo:background-color="#dce6f1"/></style:style>
+</office:automatic-styles>
+<office:master-styles><style:master-page style:name="Standard" style:page-layout-name="pm"></style:master-page></office:master-styles>
+<office:body><office:text>
+<text:p text:style-name="Standard"><draw:frame draw:style-name="gr" text:anchor-type="paragraph" svg:width="3.6cm" svg:height="1.2cm" svg:x="15.2cm" svg:y="2.2cm"><draw:image><office:binary-data>iVBORw0KGgoAAAANSUhEUgAAAHgAAAAoCAIAAAC6iKlyAAAAc0lEQVR42u3ZsQkAIAxFwWwiOIbLuInjOocbBCsJeJD2NVf+xF49uTZmctr7NmCBBg0aNGjQsECDBg26LDSONy1o0KBBgwYNGhZo0KBB14XGYesADRo0aNCwQIMGDRq0nyEOWwdo0KBBg4YFGjRo0KC/bg/d2QZ8ZrfqngAAAABJRU5ErkJggg==</office:binary-data></draw:image></draw:frame><text:span text:style-name="B">Pixelwerk Muster GmbH</text:span></text:p>
+<text:p text:style-name="Standard">Industrieweg 3, 3000 Beispielstadt</text:p>
+<text:p text:style-name="Standard"></text:p>
+<text:p text:style-name="Standard"></text:p>
+<text:p text:style-name="Standard">Musterverein Bergdorf</text:p>
+<text:p text:style-name="Standard">Dorfplatz 1</text:p>
+<text:p text:style-name="Standard">7000 Bergdorf</text:p>
+<text:p text:style-name="Standard"></text:p>
+<text:p text:style-name="H1">Rechnung 2026-0815</text:p>
+<text:p text:style-name="KV">Rechnungsdatum:<text:tab/>24.12.2026</text:p>
+<text:p text:style-name="KV">Kundennummer:<text:tab/>10042</text:p>
+<text:p text:style-name="KV">Zahlbar bis:<text:tab/>23.01.2027</text:p>
+<text:p text:style-name="Standard"></text:p>
+<table:table table:style-name="Tab"><table:table-column table:style-name="C0"/><table:table-column table:style-name="C1"/><table:table-column table:style-name="C2"/><table:table-column table:style-name="C3"/><table:table-column table:style-name="C4"/><table:table-row><table:table-cell table:style-name="Head"><text:p text:style-name="TH">Pos</text:p>
+</table:table-cell><table:table-cell table:style-name="Head"><text:p text:style-name="TH">Bezeichnung</text:p>
+</table:table-cell><table:table-cell table:style-name="Head"><text:p text:style-name="THR">Menge</text:p>
+</table:table-cell><table:table-cell table:style-name="Head"><text:p text:style-name="THR">Ansatz</text:p>
+</table:table-cell><table:table-cell table:style-name="Head"><text:p text:style-name="THR">Betrag CHF</text:p>
+</table:table-cell></table:table-row><table:table-row><table:table-cell table:style-name="Cell"><text:p text:style-name="TD">1</text:p>
+</table:table-cell><table:table-cell table:style-name="Cell"><text:p text:style-name="TD">Beratung Webauftritt inklusive Konzept, Workshop vor Ort und schriftlicher Zusammenfassung der Ergebnisse</text:p>
+</table:table-cell><table:table-cell table:style-name="Cell"><text:p text:style-name="TDR">8</text:p>
+</table:table-cell><table:table-cell table:style-name="Cell"><text:p text:style-name="TDR">150.00</text:p>
+</table:table-cell><table:table-cell table:style-name="Cell"><text:p text:style-name="TDR">1’200.00</text:p>
+</table:table-cell></table:table-row><table:table-row><table:table-cell table:style-name="Cell"><text:p text:style-name="TD">2</text:p>
+</table:table-cell><table:table-cell table:style-name="Cell"><text:p text:style-name="TD">Gestaltung Startseite</text:p>
+</table:table-cell><table:table-cell table:style-name="Cell"><text:p text:style-name="TDR">12</text:p>
+</table:table-cell><table:table-cell table:style-name="Cell"><text:p text:style-name="TDR">140.00</text:p>
+</table:table-cell><table:table-cell table:style-name="Cell"><text:p text:style-name="TDR">1’680.00</text:p>
+</table:table-cell></table:table-row><table:table-row><table:table-cell table:style-name="Cell"><text:p text:style-name="TD">3</text:p>
+</table:table-cell><table:table-cell table:style-name="Cell"><text:p text:style-name="TD">Umsetzung und Test auf allen gängigen Geräten</text:p>
+</table:table-cell><table:table-cell table:style-name="Cell"><text:p text:style-name="TDR">20</text:p>
+</table:table-cell><table:table-cell table:style-name="Cell"><text:p text:style-name="TDR">135.00</text:p>
+</table:table-cell><table:table-cell table:style-name="Cell"><text:p text:style-name="TDR">2’700.00</text:p>
+</table:table-cell></table:table-row><table:table-row><table:table-cell table:style-name="Cell"><text:p text:style-name="TD">4</text:p>
+</table:table-cell><table:table-cell table:style-name="Cell"><text:p text:style-name="TD">Schulung</text:p>
+</table:table-cell><table:table-cell table:style-name="Cell"><text:p text:style-name="TDR">2</text:p>
+</table:table-cell><table:table-cell table:style-name="Cell"><text:p text:style-name="TDR">120.00</text:p>
+</table:table-cell><table:table-cell table:style-name="Cell"><text:p text:style-name="TDR">240.00</text:p>
+</table:table-cell></table:table-row><table:table-row><table:table-cell table:style-name="Cell" table:number-columns-spanned="4"><text:p text:style-name="TDR">Zwischensumme</text:p>
+</table:table-cell><table:covered-table-cell/><table:covered-table-cell/><table:covered-table-cell/><table:table-cell table:style-name="Cell"><text:p text:style-name="TDR">5’820.00</text:p>
+</table:table-cell></table:table-row><table:table-row><table:table-cell table:style-name="Cell" table:number-columns-spanned="4"><text:p text:style-name="TDR">MWST 8.1%</text:p>
+</table:table-cell><table:covered-table-cell/><table:covered-table-cell/><table:covered-table-cell/><table:table-cell table:style-name="Cell"><text:p text:style-name="TDR">471.40</text:p>
+</table:table-cell></table:table-row><table:table-row><table:table-cell table:style-name="Cell" table:number-columns-spanned="4"><text:p text:style-name="THR">Total</text:p>
+</table:table-cell><table:covered-table-cell/><table:covered-table-cell/><table:covered-table-cell/><table:table-cell table:style-name="Cell"><text:p text:style-name="THR">6’291.40</text:p>
+</table:table-cell></table:table-row></table:table>
+<text:p text:style-name="Standard"></text:p>
+<text:p text:style-name="Text">Bitte überweisen Sie den Betrag innert 30 Tagen. Bei Fragen zu dieser Rechnung erreichen Sie uns unter der oben genannten Adresse oder per E-Mail an rechnung@example.com.</text:p>
+<text:p text:style-name="Text">Vielen Dank für Ihren Auftrag.</text:p>
+
+</office:text></office:body></office:document>
