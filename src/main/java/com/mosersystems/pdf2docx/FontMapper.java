@@ -35,7 +35,10 @@ record FontMapper(String family, boolean bold, boolean italic) {
             Map.entry("NimbusRomNo9L", "Times New Roman"),
             Map.entry("NimbusRoman", "Times New Roman"),
             Map.entry("NimbusMonL", "Courier New"),
-            Map.entry("NimbusMonoPS", "Courier New"));
+            Map.entry("NimbusMonoPS", "Courier New"),
+            Map.entry("Liberation Sans", "Arial"),
+            Map.entry("Liberation Serif", "Times New Roman"),
+            Map.entry("Liberation Mono", "Courier New"));
 
     static FontMapper map(PDFont font) {
         PDFontDescriptor descriptor = font.getFontDescriptor();

@@ -19,8 +19,9 @@ class FontMapperTest {
             "Times-Roman,Times New Roman,false,false",
             "Helvetica-Oblique,Arial,false,true",
             "Courier-Bold,Courier New,true,false",
-            "BAAAAA+LiberationSans-Bold,Liberation Sans,true,false",
-            "LiberationSerif-Italic,Liberation Serif,false,true",
+            "BAAAAA+LiberationSans-Bold,Arial,true,false",
+            "LiberationSerif-Italic,Times New Roman,false,true",
+            "LiberationMono,Courier New,false,false",
             "DejaVuSansMono,DejaVu Sans Mono,false,false",
             "Calibri,Calibri,false,false",
             "Calibri-Light,Calibri Light,false,false",
@@ -32,6 +33,11 @@ class FontMapperTest {
             "Titillium,Titillium,false,false"})
     void mapsPostScriptNames(String name, String family, boolean bold, boolean italic) {
         assertEquals(new FontMapper(family, bold, italic), FontMapper.map(name, null));
+    }
+
+    @Test
+    void mapsRecordedFamilies() {
+        assertEquals(new FontMapper("Arial", true, false), FontMapper.map("LiberationSans-Bold", "Liberation Sans"));
     }
 
     @Test
