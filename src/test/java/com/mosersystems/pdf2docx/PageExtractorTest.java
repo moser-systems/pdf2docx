@@ -14,6 +14,7 @@ import javax.imageio.ImageIO;
 
 import com.mosersystems.pdf2docx.PageContent.Box;
 import com.mosersystems.pdf2docx.PageContent.Glyph;
+import org.apache.pdfbox.cos.COSName;
 import org.apache.pdfbox.pdmodel.common.PDRectangle;
 import org.apache.pdfbox.pdmodel.graphics.color.PDDeviceGray;
 import org.apache.pdfbox.pdmodel.graphics.image.PDImageXObject;
@@ -144,6 +145,22 @@ class PageExtractorTest {
             assertEquals(2, page.pictures().size());
             assertTrue(page.pictures().getFirst().data() == page.pictures().getLast().data(), "encoded twice");
             assertEquals(4000, ImageIO.read(new ByteArrayInputStream(page.pictures().getFirst().data())).getWidth());
+        }
+    }
+
+    @Test
+    void shrinksImagesThatOnlyGetHugeTogetherWithTheirMask() throws IOException {
+        try (TestPdf pdf = new TestPdf()) {
+            PDImageXObject wide = new PDImageXObject(pdf.document, new ByteArrayInputStream(new byte[1000 * 8]), null,
+                    8000, 8, 1, PDDeviceGray.INSTANCE);
+            PDImageXObject tall = new PDImageXObject(pdf.document, new ByteArrayInputStream(new byte[8000]), null,
+                    8, 8000, 1, PDDeviceGray.INSTANCE);
+            wide.getCOSObject().setItem(COSName.SMASK, tall);
+            pdf.out.drawImage(wide, 100, 600, 40, 40);
+
+            BufferedImage image = ImageIO.read(new ByteArrayInputStream(pdf.extract().pictures().getFirst().data()));
+            assertEquals(4000, image.getWidth());
+            assertEquals(4000, image.getHeight());
         }
     }
 

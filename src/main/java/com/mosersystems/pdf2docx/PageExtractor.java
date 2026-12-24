@@ -496,15 +496,17 @@ final class PageExtractor {
                     return in.readAllBytes(); // the original JPEG, neither bigger nor recompressed
                 }
             }
-            double pixels = pixels(image);
+            double width = image.getWidth();
+            double height = image.getHeight();
             if (image instanceof PDImageXObject x) {
-                pixels = Math.max(pixels, Math.max(pixels(x.getSoftMask()), pixels(x.getMask()))); // the result gets the size of the larger one
+                for (PDImageXObject mask : new PDImageXObject[] {x.getSoftMask(), x.getMask()}) {
+                    if (mask != null) { // the result is as wide as the wider and as high as the higher one
+                        width = Math.max(width, mask.getWidth());
+                        height = Math.max(height, mask.getHeight());
+                    }
+                }
             }
-            return png(image.getImage(null, Math.max(1, (int) Math.ceil(Math.sqrt(pixels / MAX_IMAGE_PIXELS)))));
-        }
-
-        private static double pixels(PDImage image) {
-            return image == null ? 0 : (double) image.getWidth() * image.getHeight();
+            return png(image.getImage(null, Math.max(1, (int) Math.ceil(Math.sqrt(width * height / MAX_IMAGE_PIXELS)))));
         }
     }
 }

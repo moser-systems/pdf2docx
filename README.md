@@ -59,6 +59,8 @@ written if the conversion succeeds.
 - A paragraph that continues on the next page becomes two paragraphs.
 - The files use the layout rules of Word 2010 on purpose, so Word shows "Compatibility Mode" in the title bar. Newer rules
   squeeze the blanks in justified text, which would move the line breaks.
+- A PDF crafted to exhaust the memory can still do so. Convert files from unknown sources in a separate process with limited
+  memory and time.
 
 ## Accuracy
 
